@@ -1,4 +1,4 @@
-/* Profe+ · Más dinámicas (v1.37.0): activadores de 2 a 5 minutos, juegos de repaso del tema, retos mecatrónicos rápidos
+/* Profe+ · Más dinámicas (v1.37.0): activadores de 2 a 5 minutos, juegos de repaso del tema, retos rápidos de la carrera
    con material barato y cierres de clase. Se suman al catálogo de Dinámicas, se pueden imprimir (ficha y material) y se
    abren desde la clase con el botón «🎲 Dinámica rápida» según cómo esté el grupo. */
 (function () {
@@ -99,7 +99,7 @@
       [[5, 'Sin apuntes: escriben todo lo que recuerdan en ramas.'], [3, 'Con otro color completan con sus apuntes o con un compañero.']],
       ['Sin ver tus apuntes', 'El tema en el centro, ramas alrededor', 'Después completa con otro color'], ['Lo que escribiste con otro color es lo que debes repasar.'], [], ['roediger', 'perry']],
 
-    /* ===== retos mecatrónicos rápidos ===== */
+    /* ===== retos mecatrónicos rápidos (car: 'mec'; los de RH y generales vienen de carreras-data.js) ===== */
     ['catapulta', '🎯', 'Catapulta de abatelenguas', ['reto', 'crear', 'colaborar'], 20, 'alta', 'Equipos de 3', '7 abatelenguas, 5 ligas, una tapa de botella y bolitas de papel por equipo',
       'Ver la palanca y la energía elástica en acción.', 'Construyan una catapulta con el material. Gana la que lance más lejos y la que pegue en el blanco.',
       [[3, 'Muestra el principio: palanca + liga que guarda energía.'], [10, 'Construyen.'], [5, 'Competencia: distancia y puntería.'], [2, '¿Qué cambiaron para lanzar más lejos?']],
@@ -171,14 +171,17 @@
       'Que cada quien se ponga una meta pequeña y concreta.', 'Escribe una meta pequeña para la próxima clase (por ejemplo: «terminar el circuito», «preguntar mi duda»).',
       [[3, 'Escriben su meta en la libreta; la próxima clase la revisan.']], ['Una meta pequeña y concreta', 'La revisamos la próxima clase'], [], [], ['bandura']]
   ].map(mk);
+  ['catapulta', 'manorob', 'jeringas', 'grafito', 'engranes', 'globo', 'palanca', 'semhumano', 'humedad', 'cajanegra'].forEach(id => { const x = NUEVAS.find(n => n.id === id); if (x) x.car = 'mec'; });
+  DN.mk = mk;
   NUEVAS.forEach(d => { if (!L.some(x => x.id === d.id)) L.push(d); });
 
   /* ---------- material para imprimir ---------- */
   const COMP = ['Resistencia', 'Capacitor', 'Diodo', 'LED', 'Transistor', 'Relevador', 'Fusible', 'Motor de CD', 'Motor a pasos', 'Servomotor', 'Cilindro de doble efecto', 'Válvula 5/2', 'Compresor', 'Sensor inductivo', 'Sensor ultrasónico', 'Final de carrera', 'PLC', 'Arduino', 'Engrane', 'Polea', 'Leva', 'Tornillo sin fin', 'Rodamiento', 'Multímetro'];
   const TABU = [['Resistencia', 'ohm', 'corriente', 'oponer'], ['Relevador', 'bobina', 'contacto', 'interruptor'], ['Cilindro', 'aire', 'vástago', 'émbolo'], ['Sensor', 'detectar', 'señal', 'medir'], ['PLC', 'programa', 'controlador', 'industria'], ['Engrane', 'dientes', 'girar', 'rueda'], ['Diodo', 'sentido', 'corriente', 'semiconductor'], ['Motor', 'girar', 'eléctrico', 'eje'], ['Compresor', 'aire', 'presión', 'tanque'], ['Arduino', 'programar', 'placa', 'pines'], ['Voltaje', 'volts', 'pila', 'diferencia'], ['Palanca', 'apoyo', 'fuerza', 'barra'], ['Soldar', 'cautín', 'estaño', 'pegar'], ['Polea', 'cuerda', 'rueda', 'subir'], ['Válvula', 'abrir', 'cerrar', 'paso'], ['Capacitor', 'carga', 'guardar', 'faradio']];
+  DN.PAL = { COMP: COMP, TABU: TABU };
   DN.IMP = {
-    quiensoy: { t: 'Tarjetas', html: () => '<div class="pr dx-cards">' + COMP.map(c => '<div class="dx-card"><b>' + esc(c) + '</b><small>¿Qué componente soy?</small></div>').join('') + '</div>' },
-    tabu: { t: 'Tarjetas', html: () => '<div class="pr dx-cards">' + TABU.map(c => '<div class="dx-card tb"><b>' + esc(c[0]) + '</b><small>No digas:</small><span>' + c.slice(1).map(esc).join('<br>') + '</span></div>').join('') + '</div>' },
+    quiensoy: { t: 'Tarjetas', html: () => '<div class="pr dx-cards">' + DN.PAL.COMP.map(c => '<div class="dx-card"><b>' + esc(c) + '</b><small>' + (E.car && E.car.k !== 'mec' ? '¿Qué concepto soy?' : '¿Qué componente soy?') + '</small></div>').join('') + '</div>' },
+    tabu: { t: 'Tarjetas', html: () => '<div class="pr dx-cards">' + DN.PAL.TABU.map(c => '<div class="dx-card tb"><b>' + esc(c[0]) + '</b><small>No digas:</small><span>' + c.slice(1).map(esc).join('<br>') + '</span></div>').join('') + '</div>' },
     domino: { t: 'Fichas en blanco', html: () => '<div class="pr"><p class="tiny">Escribe en cada ficha un concepto (izquierda) y la definición de OTRO concepto (derecha). La última definición debe ser del primer concepto, para que la cadena se cierre.</p><div class="dx-dom">' + Array.from({ length: 12 }, () => '<div class="dx-ficha"><div></div><div></div></div>').join('') + '</div></div>' },
     boleto: { t: 'Boletos', html: () => '<div class="pr dx-bol">' + Array.from({ length: 6 }, () => '<div class="dx-b"><b>🎟️ Boleto de salida</b><p>Nombre: ________________________ No. ____</p><p>1. Lo más importante de hoy fue:</p><div class="dx-l"></div><div class="dx-l"></div><p>2. Lo que no me quedó claro:</p><div class="dx-l"></div></div>').join('') + '</div>' },
     tres21: { t: 'Hojas 3-2-1', html: () => '<div class="pr dx-bol">' + Array.from({ length: 4 }, () => '<div class="dx-b"><b>3-2-1</b> <span class="tiny">Nombre: ____________________</span><p>3 cosas que aprendí:</p><div class="dx-l"></div><div class="dx-l"></div><div class="dx-l"></div><p>2 preguntas que me quedaron:</p><div class="dx-l"></div><div class="dx-l"></div><p>1 forma en que lo usaría:</p><div class="dx-l"></div></div>').join('') + '</div>' },
@@ -222,7 +225,7 @@
   ];
   DN.rapida = (g, sit, min, salto) => {
     const s = DN.SIT.find(x => x[0] === sit) || DN.SIT[0], hoy = u.today();
-    const c = L.filter(d => d.min <= min && d.obj.some(o => s[2].indexOf(o) >= 0)).map(d => { const ul = g ? DN.ultima(g, d.id) : null, dias = ul ? u.diffDays(ul.f, hoy) : 999;
+    const c = L.filter(d => DN.vale(d) && d.min <= min && d.obj.some(o => s[2].indexOf(o) >= 0)).map(d => { const ul = g ? DN.ultima(g, d.id) : null, dias = ul ? u.diffDays(ul.f, hoy) : 999;
       return { d: d, s: (s[3][d.en] || 0) + (s[2].indexOf(d.obj[0]) >= 0 ? 2 : 0) + (dias > 14 ? 1 : dias < 3 ? -3 : 0) + (sit === 'tenso' && d.riesgo === 'bajo' ? 1 : 0) }; })
       .sort((a, b) => b.s - a.s || (a.d.id < b.d.id ? -1 : 1));
     if (!c.length) return [];

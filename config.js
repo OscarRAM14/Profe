@@ -3,6 +3,6 @@
    Si los dejas vacíos, los capturas en la app: Ajustes → Sincronización.
    La "anon/publishable key" es pública por diseño; tus datos los protege tu contraseña + las reglas RLS de schema.sql. */
 window.PROFEPLUS_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://iazzaoovdyrxvgyfynkw.supabase.co",
+  supabaseAnonKey: "sb_publishable_T7IU0dTMVnoVd8UV-HR8dw_z64_kVCK"
 };

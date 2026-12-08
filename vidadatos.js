@@ -63,6 +63,23 @@
     let p = 0; for (const ch of d) { const v = ALF.indexOf(ch); if (v < 0) return null; p = p * 32 + v; }
     const o = desempaca(p); if (o.r.some(x => x > 10) || o.h.some(x => x > 7) || o.a.some(x => x > 5)) return null; return o;
   };
-  window.VIDA = { RIASEC: RIASEC, ACT: ACT, ORDEN: ORDEN, HAB: HAB, AREAS: AREAS, RUEDA: RUEDA, ESCALA: ESCALA, top: top, codigoHolland: codigoHolland, codigo: codigo, lee: lee,
+  /* ---------- por carrera (v1.7.0): mecatrónica es la base; RH y general vienen de carreras-data.js ---------- */
+  const TIT = {
+    mec: { paso: 'Mecatrónica', preg: '¿Qué parte de la mecatrónica te llama?', res: 'Tu lado de la mecatrónica', area: 'Área de mecatrónica', areas: 'Áreas de la mecatrónica', gusta: 'En mecatrónica le puede gustar', tuGusta: 'En mecatrónica te puede gustar' },
+    rh: { paso: 'Recursos Humanos', preg: '¿Qué parte de Recursos Humanos te llama?', res: 'Tu lado de Recursos Humanos', area: 'Área de RH', areas: 'Áreas de RH', gusta: 'En RH le puede gustar', tuGusta: 'En RH te puede gustar' },
+    gen: { paso: 'Tu futuro', preg: '¿Qué campo de estudio o trabajo te llama?', res: 'Los campos que más te llaman', area: 'Campo de interés', areas: 'Campos de estudio que más les llaman', gusta: 'Le puede gustar', tuGusta: 'Te puede gustar' }
+  };
+  let BASE = null;
+  const usar = k => {
+    const C = (window.CARRERAS_DATA || {})[k], vd = C && C.vida;
+    if (!BASE) BASE = { AREAS: AREAS.map(a => Object.assign({}, a, { it: a.it.slice() })), R: RIASEC.map(x => ({ mec: x.mec, job: x.job.slice() })), H: HAB.map(h => h.rol) };
+    if (k !== 'mec' && !(vd && vd.AREAS && vd.AREAS.length === 6)) k = 'mec';
+    const src = k === 'mec' ? { AREAS: BASE.AREAS, RIASEC: null, HAB_ROL: null } : vd;
+    AREAS.splice(0, AREAS.length, ...src.AREAS.map(a => Object.assign({}, a, { it: a.it.slice() })));
+    RIASEC.forEach((x, i) => { const v = k === 'mec' ? BASE.R[i] : (vd.RIASEC || {})[x.k] || BASE.R[i]; x.mec = v.mec; x.job = v.job.slice(); });
+    HAB.forEach((h, i) => { h.rol = (k !== 'mec' && vd.HAB_ROL && vd.HAB_ROL[h.k]) || BASE.H[i]; });
+    window.VIDA.T = TIT[k] || TIT.mec; window.VIDA.car = k; return k;
+  };
+  window.VIDA = { usar: usar, TIT: TIT, T: TIT.mec, car: 'mec', RIASEC: RIASEC, ACT: ACT, ORDEN: ORDEN, HAB: HAB, AREAS: AREAS, RUEDA: RUEDA, ESCALA: ESCALA, top: top, codigoHolland: codigoHolland, codigo: codigo, lee: lee,
     FUENTE: 'Intereses: adaptado del O*NET Interest Profiler Short Form (USDOL/ETA), traducción y adaptación propias, no oficial. O*NET® es marca registrada de USDOL/ETA. Habilidades, áreas y proyecto de vida: autoevaluaciones orientativas de Profe+.' };
 })();

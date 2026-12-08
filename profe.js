@@ -1,4 +1,4 @@
-/* Profe+ · Para mí como profe (v1.37.0): ideas con respaldo para tener al grupo atento, atraerlos a la mecatrónica y
+/* Profe+ · Para mí como profe (v1.37.0): ideas con respaldo para tener al grupo atento, atraerlos a su carrera o a tu materia y
    crecer como docente y como ejemplo. Incluye retos semanales para marcar, una encuesta anónima para que los alumnos
    opinen de la clase y una reflexión semanal que se guarda en la bitácora. */
 (function () {
@@ -29,7 +29,7 @@
       ['Pasos pequeños y muchas preguntas a todos', 'Explica un poco, pregunta, practican, sigue. Que respondan todos a la vez (dedos, hojas, pizarrón chico) y usa el 🎲 al azar en lugar de esperar manos.', ['rosen']],
       ['Pausas activas de 2 a 5 minutos', 'Cuando los veas dispersos: «🎲 Dinámica rápida» en la clase. Moverse un poco mejora la atención en la tarea.', ['watson']],
       ['Preguntas para recordar, no para calificar', 'Mini quiz sin calificación, boleto de salida o trivia: recordar fija más que volver a leer.', ['roediger', 'perry']],
-      ['Algo que se toque en cada tema', 'Una pieza, un componente, un video corto o un reto de 10 minutos. En mecatrónica, lo que se ve y se arma se queda.', []],
+      ['Algo que se toque en cada tema', 'Una pieza, un componente, un video corto o un reto de 10 minutos. Lo que se ve, se toca y se practica se queda.', []],
       ['Recíbelos en la puerta', 'Por su nombre y con algo positivo. Toma segundos y cambia cómo arranca la clase.', ['cook']]
     ] },
     { id: 'mecatronica', ico: '🤖', t: 'Que se enamoren de la mecatrónica', items: [
@@ -74,7 +74,7 @@
     const g = D.grupoActual(), id = u.uid('bit'); S.put('bit:' + id, { id: id, fecha: u.today(), grupoId: g ? g.id : '', texto: 'Reflexión docente: ' + t }); document.getElementById('pf-r').value = ''; u.toast('Guardada en tu bitácora', 'ok'); };
   V.profe = () => {
     const r = PF.retos(), hechos = PF.RETOS.filter(x => r[x[0]]).length;
-    let h = card('<h3>🌱 Para mí como profe</h3><p class="small">Ideas con respaldo para tener al grupo atento, que se enamoren de la mecatrónica y para crecer tú. No es una lista para hacer todo de golpe: elige un reto por semana.</p><p class="small"><b>' + hechos + ' de ' + PF.RETOS.length + '</b> retos hechos.</p>' +
+    let h = card('<h3>🌱 Para mí como profe</h3><p class="small">Ideas con respaldo para tener al grupo atento, que se enamoren de ' + esc(E.car && E.car.k === 'rh' ? 'Recursos Humanos' : E.car && E.car.k === 'gen' ? 'tu materia' : 'la mecatrónica') + ' y para crecer tú. No es una lista para hacer todo de golpe: elige un reto por semana.</p><p class="small"><b>' + hechos + ' de ' + PF.RETOS.length + '</b> retos hechos.</p>' +
       '<div class="row gap wrap">' + link('🎲 Dinámicas', 'dinamicas', 'small') + link('🧭 Test de vida y carrera', 'vida', 'small') + btn('🖨 Encuesta anónima', 'pf-encuesta', '', 'small') + '</div>');
     PF.SEC.forEach(s => { h += card('<details class="sub"' + (s.id === 'atentos' ? ' open' : '') + '><summary>' + s.ico + ' ' + esc(s.t) + '</summary><ul class="pf-list">' + s.items.map(it => '<li><b>' + esc(it[0]) + '.</b> ' + esc(it[1]) + src(it[2]) + '</li>').join('') + '</ul></details>'); });
     h += card('<h3>✅ Retos semanales</h3><p class="small muted">Uno por semana. Tócalo cuando lo hayas hecho.</p><ul class="pf-retos">' + PF.RETOS.map((x, i) => '<li>' + btn((r[x[0]] ? '✅' : '⬜') + ' Semana ' + (i + 1) + ': ' + esc(x[1]) + (r[x[0]] ? ' <small class="muted">· ' + esc(u.fCorta(r[x[0]])) + '</small>' : ''), 'pf-reto', 'data-id="' + x[0] + '"', 'ghost pf-rb' + (r[x[0]] ? ' on' : '')) + '</li>').join('') + '</ul>');

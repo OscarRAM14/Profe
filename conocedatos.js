@@ -7,7 +7,7 @@
       TMMS (Salovey y Mayer; versión TMMS-24 de Fernández-Berrocal et al.), con frases propias.
    4) Retos de razonamiento: 4 tipos de ejercicio como los del proyecto ICAR (series, matrices, rotación y verbal), con
       ejercicios propios. No es un test de CI.
-   5) Confianza en mecatrónica: autoeficacia por área (Bandura), con frases propias.
+   5) Confianza en la carrera (mecatrónica, RH o, en asignaturas, para estudiar): autoeficacia por área (Bandura), con frases propias.
    6) Nervios en los exámenes: ansiedad ante los exámenes en 2 partes (preocupación y tensión), con frases propias.
    Archivo independiente: no depende de Profe+. */
 (function () {
@@ -170,7 +170,18 @@
   const qrTxt = (c, num, cods) => 'ESCC1|' + c + '|' + num + '|' + cods.join('.');
   const leeQR = txt => { const p = String(txt || '').split('|'); if (p[0] !== 'ESCC1' || p.length < 4) return null; return { c: p[1], num: Number(p[2]), cods: p[3].split('.').filter(Boolean) }; };
 
-  window.CONO = { T: T, test: test, MAT: MAT, ROT: ROT, matSVG: matSVG, opMatSVG: opMatSVG, rotSVG: rotSVG, opRotSVG: opRotSVG, tf: tf, puntua: puntua, completo: completo, contestadas: contestadas, prop: prop, nivel: nivel, NIV: NIV,
+  /* ---------- por carrera (v1.7.0): 'confianza' y el «para qué sirve» del razonamiento cambian con la carrera ---------- */
+  let BASEC = null;
+  const usar = k => {
+    const cf = T.find(t => t.id === 'confianza'), rz = T.find(t => t.id === 'razon'), C = (window.CARRERAS_DATA || {})[k], cd = C && C.conoce;
+    if (!BASEC) BASEC = { cf: { t: cf.t, ico: cf.ico, dims: cf.dims.map(x => Object.assign({}, x)), items: cf.items.map(x => Object.assign({}, x)), guia: Object.assign({}, cf.guia) }, rz: rz.dims.map(x => x.mec) };
+    if (k !== 'mec' && !(cd && cd.confianza && cd.confianza.dims && cd.confianza.dims.length === 6 && cd.confianza.items.length === 12)) k = 'mec';
+    const v = k === 'mec' ? BASEC.cf : { t: cd.confianza.t, ico: cd.confianza.ico || BASEC.cf.ico, dims: cd.confianza.dims, items: cd.confianza.items.map(x => Array.isArray(x) ? it(x[0], x[1], x[2]) : x), guia: Object.assign({}, BASEC.cf.guia, cd.confianza.guia || {}) };
+    cf.t = v.t; cf.ico = v.ico; cf.dims = v.dims.map(x => Object.assign({}, x)); cf.items = v.items.map(x => Object.assign({}, x)); cf.guia = v.guia;
+    rz.dims.forEach((x, i) => { x.mec = (k !== 'mec' && cd.icar && cd.icar[i]) || BASEC.rz[i]; });
+    window.CONO.car = k; return k;
+  };
+  window.CONO = { usar: usar, car: 'mec', T: T, test: test, MAT: MAT, ROT: ROT, matSVG: matSVG, opMatSVG: opMatSVG, rotSVG: rotSVG, opRotSVG: opRotSVG, tf: tf, puntua: puntua, completo: completo, contestadas: contestadas, prop: prop, nivel: nivel, NIV: NIV,
     codigo: codigo, lee: lee, fmt: fmt, qrTxt: qrTxt, leeQR: leeQR, largo: largo,
     AVISO: 'Son autoevaluaciones para conocerte y aprender mejor, no exámenes ni diagnósticos. No cuentan para tu calificación. Solo tu profe ve tus resultados.',
     FUENTE: 'Reactivos escritos para Profe+ a partir de modelos publicados (Dunlosky et al., 2013; Dweck; Yeager et al., 2019; TMMS de Salovey y Mayer y TMMS-24 de Fernández-Berrocal et al., 2004; ICAR de Condon y Revelle, 2014; Bandura, 1997; Liebert y Morris, 1967). No son las pruebas originales ni tienen normas.' };

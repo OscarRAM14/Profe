@@ -1,5 +1,6 @@
-/* Profe+ · banco de ideas. Pensado para un plantel con computadoras + FreeCAD y materiales de bajo costo.
-   sm: 'II-2' (mecanismos), 'II-3' (neumática/hidráulica), 'gen' (sirve para cualquier submódulo). */
+/* Profe+ · banco de ideas didácticas con materiales de bajo costo.
+   sm: 'gen' = sirve a cualquier docente (Mecatrónica, RH o asignaturas del bachillerato general);
+   'II-1', 'II-2' (mecanismos), 'II-3' (neumática/hidráulica) = solo grupos de Mecatrónica (algunas usan FreeCAD). */
 window.E = window.E || {};
 (function (E) {
   'use strict';
@@ -7,8 +8,8 @@ window.E = window.E || {};
     {
       id: 'primer-dia', titulo: 'Primer día: encuadre que sí se recuerda', sm: ['gen'], tipo: 'Docencia', dur: '60 min', costo: '$0',
       obj: 'Arrancar con reglas claras, criterios de evaluación y un reto que enganche desde el minuto uno.',
-      mat: ['Hoja con criterios: Examen 50 · Libreta/Proyecto/Bitácora 40 · Asistencia 5 · Participación 5', 'Un mecanismo real: engrapadora, pinza de presión o tijeras'],
-      pasos: ['Preséntate en 2 minutos contando qué haces en la industria: les da un "para qué" real.', 'Muestra el mecanismo y pregunta: ¿qué pieza se mueve primero y cuál al final? Escucha 3 respuestas sin corregir todavía.', 'Explica criterios y reglas del taller (cúter cerrado al caminar, nada de comida junto a las computadoras).', 'Forma equipos y asigna roles (líder, seguridad, materiales, bitácora).', 'Cierra con un boleto de salida: "¿Qué mecanismo usas todos los días sin darte cuenta?"'],
+      mat: ['Hoja con criterios: Examen 50 · Libreta/Proyecto/Bitácora 40 · Asistencia 5 · Participación 5', 'Un objeto o caso real del tema: una engrapadora (Mecatrónica), un recibo de nómina (RH) o una gráfica de noticia (Matemáticas)'],
+      pasos: ['Preséntate en 2 minutos contando dónde se usa tu materia fuera de la escuela: les da un "para qué" real.', 'Muestra el objeto o caso y pregunta: ¿cómo funciona o qué nos dice? Escucha 3 respuestas sin corregir todavía.', 'Explica criterios y reglas del aula (orden, uso del material, nada de comida junto a las computadoras).', 'Forma equipos y asigna roles (líder, tiempos, materiales, bitácora).', 'Cierra con un boleto de salida: "¿Dónde usas este tema todos los días sin darte cuenta?"'],
       evid: 'Boletos de salida y equipos registrados', tip: 'Pide que copien los criterios en la primera hoja de la libreta y la firmen: evita reclamos al cerrar el parcial.'
     },
     {
@@ -92,14 +93,14 @@ window.E = window.E || {};
       id: 'roles-equipo', titulo: 'Roles rotativos en cada equipo', sm: ['gen'], tipo: 'Docencia', dur: 'Todo el parcial', costo: '$0',
       obj: 'Que todos trabajen y no solo "el que sabe"; evidencia de colaboración y trabajo en equipo.',
       mat: ['Tarjetas con el nombre del rol'],
-      pasos: ['Roles: líder (tiempos y metas), seguridad, materiales y bitacorista.', 'Rotan cada semana; el bitacorista anota quién tuvo qué rol.', 'En la coevaluación final cada quien califica cómo cumplió el otro su rol.'],
+      pasos: ['Roles: líder (tiempos y metas), materiales, bitacorista y vocero (o seguridad, si hay práctica con herramienta).', 'Rotan cada semana; el bitacorista anota quién tuvo qué rol.', 'En la coevaluación final cada quien califica cómo cumplió el otro su rol.'],
       evid: 'Registro de roles en la bitácora', tip: 'Usa "Equipos" en Herramientas para armar equipos al azar y evitar los grupitos de siempre.'
     },
     {
-      id: 'bloque-3h', titulo: 'Cómo aprovechar un bloque de 3 horas (7:30–10:00)', sm: ['gen'], tipo: 'Docencia', dur: '3 h', costo: '$0',
-      obj: 'Mantener la atención en tus bloques largos de martes, miércoles y viernes.',
+      id: 'bloque-3h', titulo: 'Cómo aprovechar un bloque de 3 horas', sm: ['gen'], tipo: 'Docencia', dur: '3 h', costo: '$0',
+      obj: 'Mantener la atención en tus bloques largos de clase.',
       mat: ['Temporizador de la app'],
-      pasos: ['0–15 min: pregunta-reto o repaso rápido con alumno al azar.', '15–40 min: demostración tuya (práctica demostrativa).', '40–120 min: práctica guiada o supervisada con el temporizador en metas de 25 minutos.', 'Pausa activa de 5 minutos a la mitad.', 'Últimos 15 min: limpieza, bitácora y boleto de salida.'],
+      pasos: ['0–15 min: pregunta-reto o repaso rápido con alumno al azar.', '15–40 min: explicación o demostración tuya.', '40–120 min: práctica guiada o trabajo en equipo con el temporizador en metas de 25 minutos.', 'Pausa activa de 5 minutos a la mitad.', 'Últimos 15 min: orden, bitácora y boleto de salida.'],
       evid: 'Bitácora del día', tip: 'Muestra la meta de cada bloque de 25 minutos en el pizarrón: los avances se notan más.'
     },
     {
@@ -119,9 +120,9 @@ window.E = window.E || {};
     {
       id: 'galeria-errores', titulo: 'Galería de errores', sm: ['gen'], tipo: 'Evaluación', dur: '20 min', costo: '$0',
       obj: 'Normalizar el error y aprender a diagnosticar (mentalidad de crecimiento).',
-      mat: ['Fotos de fallas reales: piezas que chocan, barrenos desalineados, fugas'],
-      pasos: ['Proyecta o muestra fallas sin nombres.', 'En parejas diagnostican la causa y proponen solución.', 'Comparan con lo que realmente pasó.'],
-      evid: 'Bitácora de fallas y soluciones', tip: 'Toma fotos de las fallas durante el parcial: tú mismo armas la galería para el cierre.'
+      mat: ['Fotos de errores reales: piezas que chocan (Mecatrónica), un perfil de puesto ambiguo (RH), un despeje mal hecho (Matemáticas)'],
+      pasos: ['Proyecta o muestra los errores sin nombres.', 'En parejas diagnostican la causa y proponen solución.', 'Comparan con lo que realmente pasó.'],
+      evid: 'Bitácora de errores y soluciones', tip: 'Toma fotos de los errores durante el parcial: tú mismo armas la galería para el cierre.'
     },
     {
       id: 'mini-retos', titulo: 'Mini-retos cronometrados de FreeCAD', sm: ['II-2'], tipo: 'FreeCAD', dur: '15 min', costo: '$0',
@@ -131,11 +132,11 @@ window.E = window.E || {};
       evid: 'Archivo del reto (Lista de cotejo rápida)', tip: 'Sube la dificultad cada semana y guarda los mejores como ejemplo.'
     },
     {
-      id: 'industria-real', titulo: 'Trae la industria al salón', sm: ['gen'], tipo: 'Docencia', dur: '20 min', costo: '$0',
-      obj: 'Conectar lo que hacen con equipos reales del Bajío.',
-      mat: ['Componentes industriales de muestra: botoneras, contactores, sensores, cilindros, fichas técnicas'],
-      pasos: ['Lleva una pieza real por semana y pásala por los equipos.', 'Pregunta: ¿qué mecanismo o sistema tiene dentro? ¿dónde la han visto?', 'Muestra su ficha técnica y lean juntos un dato (presión máxima, voltaje, carrera).'],
-      evid: 'Participación', tip: 'Aprovecha tu trabajo en automatización industrial: es tu mejor recurso didáctico.'
+      id: 'industria-real', titulo: 'Trae el mundo real al salón', sm: ['gen'], tipo: 'Docencia', dur: '20 min', costo: '$0',
+      obj: 'Conectar lo que aprenden con objetos y documentos reales de su región.',
+      mat: ['Muestras reales: un sensor con su ficha técnica (Mecatrónica), una vacante o contrato (RH), una etiqueta nutrimental (Química)'],
+      pasos: ['Lleva una muestra real por semana y pásala por los equipos.', 'Pregunta: ¿qué tiene que ver con el tema? ¿dónde la han visto?', 'Lean juntos un dato clave (voltaje, sueldo, porcentaje) y expliquen qué significa.'],
+      evid: 'Participación', tip: 'Tu experiencia fuera del aula y la de tus conocidos es tu mejor recurso didáctico.'
     },
     {
       id: 'coevaluacion', titulo: 'Coevaluación con lista de cotejo', sm: ['gen'], tipo: 'Evaluación', dur: '20 min', costo: 'Impresión',
@@ -196,25 +197,25 @@ window.E = window.E || {};
     {
       id: 'pregunta-reto', titulo: 'Pregunta-reto para abrir la clase', sm: ['gen'], tipo: 'Dinámica', dur: '5 min', costo: '$0',
       obj: 'Despertar curiosidad antes de explicar.',
-      mat: ['Un objeto o un video corto de un mecanismo en movimiento'],
-      pasos: ['Muestra el mecanismo sin explicar nada.', 'Pregunta: "¿cómo creen que funciona?" y da 1 minuto para pensar en parejas.', 'Elige respuestas con "Alumno al azar" y suma participación.', 'Retoma la pregunta al final de la clase.'],
-      evid: 'Participación', tip: 'Junta 3 o 4 objetos de cocina o taller y rótalos durante el parcial.'
+      mat: ['Un objeto, imagen o video corto: un mecanismo, una reacción, un dato curioso'],
+      pasos: ['Muéstralo sin explicar nada.', 'Pregunta: "¿cómo creen que funciona o por qué pasa?" y da 1 minuto para pensar en parejas.', 'Elige respuestas con "Alumno al azar" y suma participación.', 'Retoma la pregunta al final de la clase.'],
+      evid: 'Participación', tip: 'Junta 3 o 4 objetos, imágenes o casos cotidianos y rótalos durante el parcial.'
     },
 
     /* ======== AULA CON PROYECTOR (v1.1) ======== */
     {
       id: 'pr-modo-proyector', titulo: 'Teoría en 15 minutos con el modo Proyector', sm: ['gen'], tipo: 'Proyector', dur: '15 min', costo: '$0',
-      obj: 'Dar la teoría corta y clara, y dedicar el resto de la sesión a la práctica.',
+      obj: 'Dar la teoría corta y clara, y dedicar el resto de la sesión a practicar.',
       mat: ['Laptop con Profe+ conectada al proyector'],
-      pasos: ['Abre Profe+ → Temas y elige el tema del día.', 'Toca "Proyectar": la pantalla muestra lo esencial con letra grande.', 'Avanza con las flechas o tocando la pantalla; en las preguntas, toca para revelar la respuesta.', 'Cierra con la diapositiva "¿Para qué me sirve?" y pasa directo a la práctica.'],
+      pasos: ['Abre Profe+ → Temas y elige el tema del día.', 'Toca "Proyectar": la pantalla muestra lo esencial con letra grande.', 'Avanza con las flechas o tocando la pantalla; en las preguntas, toca para revelar la respuesta.', 'Cierra con la diapositiva "¿Para qué me sirve?" y pasa directo a la actividad.'],
       evid: 'Participación en las preguntas proyectadas', tip: 'Usa "Alumno al azar" para que contesten las preguntas proyectadas: todos ponen atención porque cualquiera puede salir.'
     },
     {
       id: 'pr-camara-doc', titulo: 'Tu celular como cámara de documentos', sm: ['gen'], tipo: 'Proyector', dur: 'Permanente', costo: '$0',
-      obj: 'Que todos vean en grande lo pequeño: un barreno, un empalme, una conexión de manguera.',
+      obj: 'Que todos vean en grande lo pequeño: una conexión, un formato que se llena, un procedimiento en la libreta.',
       mat: ['Celular', 'Cable USB-C a HDMI o duplicación inalámbrica de pantalla (en Samsung: Smart View, si el proyector o la pantalla la admite)', 'Un soporte o un vaso para sostener el celular'],
-      pasos: ['Pon el celular en modo cámara apuntando a tu mesa.', 'Duplica la pantalla al proyector.', 'Haz la demostración en vivo: todos ven tus manos en grande.', 'Pasa a un alumno a explicar su pieza con la cámara.'],
-      evid: 'Práctica demostrativa (programa: demostrativa → guiada → supervisada → autónoma)', tip: 'Es la forma más barata de tener una "cámara de documentos" como las de las universidades.'
+      pasos: ['Pon el celular en modo cámara apuntando a tu mesa.', 'Duplica la pantalla al proyector.', 'Haz la demostración o resuelve en vivo: todos ven tus manos en grande.', 'Pasa a un alumno a explicar su trabajo con la cámara.'],
+      evid: 'Participación y trabajos explicados en vivo', tip: 'Es la forma más barata de tener una "cámara de documentos" como las de las universidades.'
     },
     {
       id: 'pr-camara-lenta', titulo: 'Cámara lenta para analizar mecanismos', sm: ['II-2', 'II-3'], tipo: 'Proyector', dur: '20 min', costo: '$0',
@@ -273,7 +274,7 @@ window.E = window.E || {};
       evid: 'Reporte de respuestas por alumno', tip: 'Asigna la tarjeta según el número de lista de Profe+: así coinciden tus registros.'
     },
     {
-      id: 'pr-quien-quiere', titulo: '"¿Quién quiere ser técnico?" (repaso)', sm: ['gen'], tipo: 'Proyector', dur: '30 min', costo: '$0',
+      id: 'pr-quien-quiere', titulo: '"¿Quién quiere ser experto?" (repaso)', sm: ['gen'], tipo: 'Proyector', dur: '30 min', costo: '$0',
       obj: 'Repasar antes del examen con emoción y sin presión.',
       mat: ['Preguntas de los Temas de Profe+ en diapositivas', 'Temporizador de Profe+'],
       pasos: ['Prepara 10 preguntas de dificultad creciente.', 'Dos equipos compiten; cada pregunta con 30 segundos en el temporizador.', 'Comodines: "pregúntale al equipo", "50/50" y "llamada al profe" (una sola vez).', 'Al final, repasa las preguntas que más fallaron.'],
@@ -289,22 +290,22 @@ window.E = window.E || {};
     {
       id: 'pr-muro-logros', titulo: 'Muro de logros del viernes', sm: ['gen'], tipo: 'Proyector', dur: '10 min', costo: '$0',
       obj: 'Celebrar avances y construir orgullo de grupo (HVyT: logro de metas).',
-      mat: ['Fotos que tomas durante la semana de piezas, mecanismos y equipos trabajando'],
+      mat: ['Fotos de la semana: trabajos, productos y equipos trabajando'],
       pasos: ['El viernes proyecta una presentación rápida con las fotos de la semana.', 'Cada equipo comenta en 30 segundos qué logró y qué sigue.', 'Reconoce el esfuerzo y la estrategia, no solo el resultado.'],
-      evid: 'No aplica (clima de aula)', tip: 'Antes de proyectar fotos donde salgan alumnos, confirma con la escuela su política de imagen de menores; puedes mostrar solo manos y piezas.'
+      evid: 'No aplica (clima de aula)', tip: 'Antes de proyectar fotos donde salgan alumnos, confirma con la escuela su política de imagen de menores; puedes mostrar solo manos y trabajos.'
     },
     {
-      id: 'pr-videollamada', titulo: 'Un profesional de la industria en el aula', sm: ['gen'], tipo: 'Proyector', dur: '20 min', costo: '$0',
-      obj: 'Que escuchen de primera mano cómo es el trabajo de un técnico o ingeniero.',
+      id: 'pr-videollamada', titulo: 'Un profesional invitado en el aula', sm: ['gen'], tipo: 'Proyector', dur: '20 min', costo: '$0',
+      obj: 'Que escuchen de primera mano cómo se usa la materia en un trabajo real.',
       mat: ['Videollamada proyectada con bocinas', 'Preguntas preparadas por los alumnos'],
-      pasos: ['Invita a alguien de tu red: técnico de mantenimiento, integrador, egresado de tu plantel.', 'Los alumnos preparan 5 preguntas: ¿qué hace un día normal?, ¿qué estudió?, ¿qué le hubiera gustado saber a su edad?', 'La plática dura 15 minutos y 5 de preguntas.', 'Al día siguiente, cada alumno escribe una idea que lo inspiró.'],
-      evid: 'Reflexión escrita', tip: 'Tu experiencia en automatización industrial te da una red de contactos que pocos docentes tienen: úsala.'
+      pasos: ['Invita a alguien de tu red: técnico de mantenimiento, reclutador de RH, químico de laboratorio o egresado de tu plantel.', 'Los alumnos preparan 5 preguntas: ¿qué hace un día normal?, ¿qué estudió?, ¿qué le hubiera gustado saber a su edad?', 'La plática dura 15 minutos y 5 de preguntas.', 'Al día siguiente, cada alumno escribe una idea que lo inspiró.'],
+      evid: 'Reflexión escrita', tip: 'Tu red de exalumnos, familiares y conocidos tiene más profesionales de los que crees: úsala.'
     },
     {
-      id: 'pr-carreras', titulo: '"¿Dónde voy a trabajar?" Mapa del Bajío industrial', sm: ['gen'], tipo: 'Proyector', dur: '30 min', costo: '$0',
-      obj: 'Conectar la carrera con oportunidades reales cerca de casa.',
-      mat: ['Mapa proyectado del corredor industrial del Bajío', 'Lista de ocupaciones del programa (SINCO): técnicos y mecánicos en mantenimiento, ensambladores de maquinaria, técnicos en equipos electromecánicos'],
-      pasos: ['Proyecta el mapa y marquen juntos parques industriales y tipos de industria de la región.', 'Relaciona cada industria con un submódulo: ¿dónde se usan mecanismos?, ¿dónde neumática?', 'Cada alumno elige un lugar donde le gustaría trabajar y por qué.', 'Cierra con los tres caminos: trabajar, seguir estudiando o emprender.'],
+      id: 'pr-carreras', titulo: '"¿Dónde voy a trabajar?" Mapa de mi región', sm: ['gen'], tipo: 'Proyector', dur: '30 min', costo: '$0',
+      obj: 'Conectar la carrera o materia con oportunidades reales cerca de casa.',
+      mat: ['Mapa proyectado de la región (parques industriales, comercios, servicios, universidades)', 'Ocupaciones del programa (SINCO) o carreras afines: técnicos en mantenimiento (Mecatrónica), auxiliares de nómina y reclutamiento (RH), carreras de ciencias (asignaturas)'],
+      pasos: ['Proyecta el mapa y marquen juntos empresas, servicios y escuelas de la región.', 'Relaciona cada lugar con lo que aprenden: ¿dónde se usa este submódulo o esta materia?', 'Cada alumno elige un lugar donde le gustaría trabajar y por qué.', 'Cierra con los tres caminos: trabajar, seguir estudiando o emprender.'],
       evid: 'Reflexión en la libreta', tip: 'Combínalo con "Mi yo de 25 años" para cerrar el parcial con visión de futuro.'
     },
     {
@@ -323,9 +324,9 @@ window.E = window.E || {};
     },
     {
       id: 'pr-explica-60', titulo: 'Explícalo en 60 segundos', sm: ['gen'], tipo: 'Proyector', dur: '20 min', costo: '$0',
-      obj: 'Practicar comunicación técnica clara (HVyT: comunicación).',
-      mat: ['Foto o video del mecanismo de cada equipo', 'Temporizador de Profe+'],
-      pasos: ['Proyecta la foto del mecanismo de un equipo.', 'Un integrante al azar lo explica en 60 segundos: qué entra, qué sale y qué mecanismo lo transforma.', 'El grupo da una fortaleza y una sugerencia.'],
+      obj: 'Practicar una explicación clara y precisa (HVyT: comunicación).',
+      mat: ['Foto del producto de cada equipo: un mecanismo, un organigrama, una gráfica', 'Temporizador de Profe+'],
+      pasos: ['Proyecta la foto del producto de un equipo.', 'Un integrante al azar lo explica en 60 segundos: qué es, cómo funciona y para qué sirve.', 'El grupo da una fortaleza y una sugerencia.'],
       evid: 'Guía de observación de la exposición', tip: 'Ensaya la "defensa del proyecto" del cierre de parcial sin que se sienta como examen.'
     },
     {
@@ -350,11 +351,11 @@ window.E = window.E || {};
       evid: 'Foto del mapa en la bitácora', tip: 'Al final del parcial, proyecta todos los mapas juntos: ven cuánto avanzaron.'
     },
     {
-      id: 'pr-historia', titulo: '5 minutos de historia: máquinas que cambiaron el mundo', sm: ['gen'], tipo: 'Proyector', dur: '5 min', costo: '$0',
-      obj: 'Dar contexto humano y curiosidad a los temas técnicos.',
+      id: 'pr-historia', titulo: '5 minutos de historia: ideas que cambiaron el mundo', sm: ['gen'], tipo: 'Proyector', dur: '5 min', costo: '$0',
+      obj: 'Dar contexto humano y curiosidad a los temas.',
       mat: ['Una imagen proyectada por sesión'],
-      pasos: ['Ejemplos: el mecanismo de paralelogramo de James Watt para su máquina de vapor (1784); el telar de Jacquard con tarjetas perforadas (1804), antecesor de la programación; el origen de la palabra mecatrónica (Yaskawa, 1969).', 'Pregunta: ¿qué problema resolvía? ¿qué mecanismo usa?', 'Conecta con el tema del día.'],
-      evid: 'Participación', tip: 'Pide que cada equipo traiga una "máquina que cambió el mundo" para exponer en 2 minutos.'
+      pasos: ['Ejemplos: el paralelogramo de Watt para su máquina de vapor (1784); el telar de Jacquard con tarjetas perforadas (1804), antecesor de la programación; los estudios de Hawthorne sobre el trabajo (1924–1932); el plano cartesiano de Descartes (1637).', 'Pregunta: ¿qué problema resolvía? ¿cómo funciona?', 'Conecta con el tema del día.'],
+      evid: 'Participación', tip: 'Pide que cada equipo traiga una "idea o invento que cambió el mundo" para exponer en 2 minutos.'
     },
     {
       id: 'pr-diagnostico-visible', titulo: 'Resultados del diagnóstico en pantalla (sin nombres)', sm: ['II-1'], tipo: 'Proyector', dur: '15 min', costo: '$0',

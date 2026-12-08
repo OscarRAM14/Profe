@@ -1,5 +1,5 @@
 /* Profe+ · Frase del día (v1.29.2).
-   La primera vez que abres la app cada día sale una frase para mecatrónicos, con una barra de avance y un engrane
+   La primera vez que abres la app cada día sale una frase para tu carrera o tu materia (v1.7.0: Mecatrónica, RH o general, según el grupo activo), con una barra de avance y un engrane
    que rueda sobre ella (unos 4 segundos; tócala para entrar antes). Una frase distinta cada día, sin repetir hasta
    terminar la lista. Se apaga en Ajustes → «Frase del día al abrir». */
 (function () {
