@@ -46,7 +46,7 @@
   // obj: objetivos y capacidades que trabaja · min: duración · en: energía (calma, media, alta) · lugar: aula, patio
   const L = E.DINAMICAS = [
     { id: 'presenta', ico: '🙋', t: 'Nombre y algo que sé hacer con las manos', obj: ['integrar', 'conocerse', 'comunicar', 'confianza'], min: 10, en: 'calma', lugar: ['aula', 'patio'], grupo: 'Todo el grupo', riesgo: 'bajo', mat: '',
-      para: 'Que se aprendan los nombres y descubran habilidades útiles para el taller.', alumnos: 'Conocer qué sabe hacer cada quien: puede ser tu próximo compañero de equipo.',
+      para: 'Que se aprendan los nombres y descubran habilidades útiles para la clase y la carrera.', alumnos: 'Conocer qué sabe hacer cada quien: puede ser tu próximo compañero de equipo.',
       pasos: [[1, 'Explica la regla: nombre y algo que sabes hacer con las manos (armar, reparar, cocinar, dibujar). Tú empiezas.'], [7, 'Ronda rápida: 15 segundos cada quien. Anota las habilidades en el pizarrón.'], [2, 'Cierre: ¿qué habilidades del pizarrón nos sirven para el proyecto?']],
       instr: ['Di tu nombre', 'Di algo que sabes hacer con las manos', 'Máximo 15 segundos'], cierre: ['¿Quién tiene una habilidad que le serviría a tu equipo?', '¿Qué habilidad te gustaría aprender este semestre?'],
       cuidar: ['Si alguien se queda en blanco, ayúdale con opciones; nadie se queda trabado frente al grupo.'], f: ['ct'] },
@@ -68,7 +68,7 @@
     { id: 'linea', ico: '🤫', t: 'Fila sin palabras', obj: ['integrar', 'comunicar', 'colaborar'], min: 10, en: 'media', lugar: ['aula', 'patio'], grupo: 'Todo el grupo', riesgo: 'bajo', mat: '',
       para: 'Comunicación no verbal y cooperación de todo el grupo.', alumnos: 'Fórmense por fecha de cumpleaños sin hablar.',
       pasos: [[1, 'Reto: ordenarse en una fila por día y mes de cumpleaños, sin hablar ni escribir.'], [6, 'Lo resuelven solo con señas.'], [3, 'Verifican diciendo su fecha en voz alta y cierre.']],
-      instr: ['Fórmense por fecha de cumpleaños (día y mes)', 'Sin hablar ni escribir', 'Solo con señas'], cierre: ['¿Cómo se pusieron de acuerdo sin hablar?', '¿Quién ayudó a organizar?', '¿En el taller cuándo necesitas señas en lugar de palabras?'],
+      instr: ['Fórmense por fecha de cumpleaños (día y mes)', 'Sin hablar ni escribir', 'Solo con señas'], cierre: ['¿Cómo se pusieron de acuerdo sin hablar?', '¿Quién ayudó a organizar?', '¿En el trabajo cuándo necesitas señas en lugar de palabras?'],
       cuidar: ['Si alguien prefiere no decir su fecha, usen su número favorito (nunca estatura ni peso).'], f: ['ct'] },
     { id: 'objeto', ico: '🎒', t: 'El objeto que me representa', obj: ['integrar', 'conocerse', 'confianza'], min: 20, en: 'calma', lugar: ['aula'], grupo: 'Equipos de 4', riesgo: 'bajo', mat: 'Un objeto o foto que cada quien trae (o elige de su mochila)',
       para: 'Que se conozcan más allá de la escuela, en grupos pequeños donde es más fácil hablar.', alumnos: 'Muestra un objeto y cuenta por qué te representa (1 minuto).',
@@ -157,7 +157,7 @@
       cuidar: [], f: ['bandura', 'dweck'] },
     { id: 'error', ico: '🔁', t: 'Mi mejor error', obj: ['perseverar', 'confianza', 'emociones'], min: 15, en: 'calma', lugar: ['aula'], grupo: 'Equipos de 4', riesgo: 'medio', mat: '',
       para: 'Normalizar el error como parte de aprender. Tú empiezas contando uno tuyo.', alumnos: 'Cuenta un error de la escuela o del taller y qué aprendiste.',
-      pasos: [[3, 'Cuenta un error tuyo (de la escuela o del trabajo) y qué aprendiste.'], [7, 'En equipos de 4, cada uno cuenta un error de la escuela o del taller y qué aprendió.'], [5, 'Arman entre todos la lista "lo que aprendimos de equivocarnos".']],
+      pasos: [[3, 'Cuenta un error tuyo (de la escuela o del trabajo) y qué aprendiste.'], [7, 'En equipos de 4, cada uno cuenta un error de la escuela o del trabajo y qué aprendió.'], [5, 'Arman entre todos la lista "lo que aprendimos de equivocarnos".']],
       instr: ['Un error de la escuela o del taller', '¿Qué pasó?', '¿Qué aprendiste?', '¿Qué haces ahora distinto?'], cierre: ['¿Qué error te enseñó más?', '¿Qué haces ahora distinto?'],
       cuidar: ['Errores de la escuela o del taller, no temas personales.'], f: ['dweck'] },
     { id: 'carta', ico: '✉️', t: 'Carta a mí del fin de semestre', obj: ['conocerse', 'perseverar', 'confianza'], min: 15, en: 'calma', lugar: ['aula'], grupo: 'Individual', riesgo: 'bajo', mat: 'Hoja y sobre',
@@ -181,6 +181,8 @@
       instr: ['Sin nombre', 'Algo que te ayuda a aprender en esta clase', 'Algo que cambiarías'], cierre: ['Cumple lo que prometes y dilo cuando lo hagas.'],
       cuidar: ['No respondas a la defensiva a una crítica; agradécela.'], f: ['roorda'] }
   ];
+  // por carrera (v1.7.0): las dinámicas con car solo salen en grupos de esa carrera
+  DN.vale = d => !d.car || d.car === (E.car ? E.car.k : 'mec');
   const din = id => L.find(x => x.id === id);
 
   /* ---------- rutinas para la relación docente-alumno ---------- */
@@ -213,7 +215,7 @@
     const meta = o.obj === 'capacidad' ? o.cap : o.obj, ruta = o.obj === 'capacidad' ? ((DN.CAP.find(c => c.id === o.cap) || {}).ruta || []) : [];
     const pref = { normal: { calma: 1, media: 1, alta: 1 }, apagado: { alta: 3, media: 2, calma: 0 }, inquieto: { media: 3, alta: 1, calma: 2 }, tenso: { calma: 3, media: 1, alta: 0 } }[o.animo || 'normal'];
     const hoy = u.today();
-    return L.filter(d => d.obj.indexOf(meta) >= 0 && d.min <= o.min && (!o.lugar || d.lugar.indexOf(o.lugar) >= 0)).map(d => {
+    return L.filter(d => DN.vale(d) && d.obj.indexOf(meta) >= 0 && d.min <= o.min && (!o.lugar || d.lugar.indexOf(o.lugar) >= 0)).map(d => {
       const ul = DN.ultima(g, d.id), dias = ul ? u.diffDays(ul.f, hoy) : 999;
       let s = pref[d.en] + (dias > 30 ? 3 : dias > 14 ? 1 : -2) + (ruta.indexOf(d.id) >= 0 ? 2 - ruta.indexOf(d.id) * 0.3 : 0) + (o.animo === 'tenso' && d.riesgo === 'bajo' ? 2 : 0);
       return { d: d, s: s, ul: ul };
@@ -241,7 +243,7 @@
     h += card('<details class="sub" id="dn-princ"><summary>🧭 Principios para que se sientan seguros</summary><ol class="dn-princ">' + DN.PRINCIPIOS.map(p => '<li><b>' + esc(p[0]) + '.</b> ' + esc(p[1]) + '</li>').join('') + '</ol><p class="muted small">Basado en Construye T (SEP-PNUD), en las orientaciones de formación socioemocional de la DGB y en la EEF: las sesiones cortas, frecuentes y dentro de la clase funcionan mejor.</p></details>');
     if (o.obj !== 'relacion') h += card('<details class="sub" id="dn-rut"><summary>🧑‍🏫 Rutinas para tu relación con ellos</summary>' + rutinasHTML(true) + '</details>');
     const reg = (doc.reg || []).slice().sort((a, b) => b.f < a.f ? -1 : 1);
-    h += card('<details class="sub" id="dn-todas"><summary>📚 Todas las dinámicas (' + L.length + ')</summary><ul class="dn-list">' + L.map(d => dcard(g, d)).join('') + '</ul></details>' +
+    h += card('<details class="sub" id="dn-todas"><summary>📚 Todas las dinámicas (' + L.filter(DN.vale).length + ')</summary><ul class="dn-list">' + L.filter(DN.vale).map(d => dcard(g, d)).join('') + '</ul></details>' +
       (reg.length ? '<details class="sub" id="dn-hist"><summary>📒 Registro (' + reg.length + ')</summary><ul class="risk">' + reg.slice(0, 30).map(r => { const d = din(r.din) || { t: r.din, ico: '•' }; return '<li><span>' + d.ico + ' ' + esc(d.t) + ' <small class="muted">' + u.fCorta(r.f) + '</small>' + (r.nota ? '<br><small>' + esc(r.nota) + '</small>' : '') + '</span><span>' + (r.como ? '⭐'.repeat(r.como) : '') + ' ' + btn(icon('trash'), 'dn-reg-del', 'data-id="' + r.id + '" aria-label="Borrar registro"', 'small ghost') + '</span></li>'; }).join('') + '</ul></details>' : ''));
     h += card('<h3>Fuentes</h3><ul class="small est-fuentes">' + Object.keys(FU).map(k => '<li><a href="' + FU[k][1] + '" target="_blank" rel="noopener">' + esc(FU[k][0]) + '</a></li>').join('') + '</ul>');
     return { t: 'Dinámicas', h: h };

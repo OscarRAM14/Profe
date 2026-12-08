@@ -1,5 +1,5 @@
 /* Profe+ · «Conócete» en la app (v1.42.0): 6 estudios cortos (estudio, mentalidad, emociones, razonamiento, confianza
-   en mecatrónica y nervios en los exámenes). Los alumnos los contestan en su celular (conocete.html, con QR) y al final
+   en la carrera y nervios en los exámenes). Los alumnos los contestan en su celular (conocete.html, con QR) y al final
    enseñan un QR (o códigos) con sus puntajes; aquí se escanean o se escriben. Para cada estudio: qué mide, qué no mide,
    cómo leerlo y cómo ayudarlos; resumen del grupo, mapa por alumno, a quién acercarte (solo lo ves tú) y su ficha. */
 (function () {
@@ -12,7 +12,7 @@
   const b64 = o => { const by = new TextEncoder().encode(JSON.stringify(o)); let s = ''; by.forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   CN.doc = g => Object.assign({ gen: {}, res: {} }, S.get(K(g)) || {});
   CN.sal = (g, f) => hash(g.id + '|cono|' + f).toString(16);
-  CN.url = (g, t) => { const f = u.today(); S.update(K(g), d => { d.gen = d.gen || {}; d.gen[f] = 1; }, {}); return base('conocete.html') + '#j' + b64({ v: 1, k: 'cono', g: g.nombre, c: CN.sal(g, f), t: t || '' }); };
+  CN.url = (g, t) => { const f = u.today(); S.update(K(g), d => { d.gen = d.gen || {}; d.gen[f] = 1; }, {}); return base('conocete.html') + '#j' + b64({ v: 1, k: 'cono', g: g.nombre, c: CN.sal(g, f), t: t || '', ca: E.carK ? E.carK(g) : 'mec' }); };
   CN.sales = g => Object.keys(CN.doc(g).gen || {}).sort().reverse().map(f => [f, CN.sal(g, f)]);
   CN.verifica = (g, a, cod, c) => { for (const z of CN.sales(g)) { if (c && z[1] !== c) continue; const o = X().lee(z[1], a.num, cod); if (o) return Object.assign({ f: z[0] }, o); } return null; };
   CN.res = (g, aid) => (CN.doc(g).res || {})[aid] || {};

@@ -36,6 +36,7 @@ input.num { font:inherit; font-size:1.3rem; width:90px; text-align:center; paddi
 </head>
 <body>
 <main id="m"><div class="card"><p>Cargando…</p></div></main>
+<script src="carreras-data.js"></script>
 <script src="vidadatos.js"></script>
 <script>
 (function () {
@@ -44,12 +45,13 @@ input.num { font:inherit; font-size:1.3rem; width:90px; text-align:center; paddi
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0e5e5a"/><path d="M15 51V13l38 38z" fill="#fff"/><path d="M22 44V30l14 14z" fill="#0e5e5a"/><circle cx="46" cy="18" r="5.5" fill="#f0a500"/></svg>';
   let d = {}; try { const h = location.hash.slice(1); if (h && h[0] === 'j') { const b = atob(h.slice(1).replace(/-/g, '+').replace(/_/g, '/')), by = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) by[i] = b.charCodeAt(i); d = JSON.parse(new TextDecoder().decode(by)); } } catch (e) { d = {}; }
+  V.usar(d.ca === 'rh' || d.ca === 'gen' ? d.ca : 'mec');
   // las respuestas se quedan solo en este celular (para continuar después o volver a ver resultados)
   const KEY = 'profeplus.vida.' + (d.c || 'libre');
   let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { st = {}; }
   st.int = st.int || {}; st.hab = st.hab || {}; st.area = st.area || {}; st.rueda = st.rueda || {}; st.txt = st.txt || {}; st.paso = st.paso || 0;
   const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
-  const PASOS = ['Intereses', 'Habilidades', 'Mecatrónica', 'Proyecto de vida', 'Resultados'];
+  const PASOS = ['Intereses', 'Habilidades', V.T.paso, 'Proyecto de vida', 'Resultados'];
   const head = () => '<div class="top">' + logo + '<div><b>Test de vida y carrera</b><small>' + esc(d.g ? d.g + ' · ' : '') + 'Conócete y descubre en qué eres bueno</small></div></div>' +
     '<div class="prog">' + PASOS.map((p, i) => '<span class="' + (i <= st.paso ? 'on' : '') + '" title="' + p + '"></span>').join('') + '</div>';
   const nav = (atras, sig) => '<div class="nav">' + (atras ? '<button class="btn gh" data-ir="-1">‹ Atrás</button>' : '<span></span>') + '<button class="btn" data-ir="1">' + (sig || 'Siguiente ›') + '</button></div>';
@@ -69,7 +71,7 @@ input.num { font:inherit; font-size:1.3rem; width:90px; text-align:center; paddi
       h += '<div class="card"><h1>2. ¿En qué eres bueno?</h1><p class="sm">Qué tanto se parece cada frase a ti. Sé honesto: nadie te va a calificar por esto.</p>' +
         V.HAB.map(hb => hb.it.map((t, i) => { const id = hb.k + i; return '<div class="lk"><p>' + esc(t) + '</p><div class="op">' + V.ESCALA.map((e, j) => '<label><input type="radio" name="' + id + '" data-hab="' + id + '" value="' + (j + 1) + '"' + (Number(st.hab[id]) === j + 1 ? ' checked' : '') + '>' + esc(e) + '</label>').join('') + '</div></div>'; }).join('')).join('') + '</div>' + nav(true);
     } else if (st.paso === 2) {
-      h += '<div class="card ar"><h1>3. ¿Qué parte de la mecatrónica te llama?</h1><p class="sm">Marca lo que te gustaría hacer.</p>' +
+      h += '<div class="card ar"><h1>3. ' + esc(V.T.preg) + '</h1><p class="sm">Marca lo que te gustaría hacer.</p>' +
         V.AREAS.map(a => '<h3>' + a.ico + ' ' + esc(a.n) + '</h3>' + a.it.map((t, i) => { const id = a.k + i; return '<label class="chk"><input type="checkbox" data-area="' + id + '"' + (st.area[id] ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('')).join('') + '</div>' + nav(true);
     } else if (st.paso === 3) {
       const T = (k, l, ph) => '<p class="sm"><b>' + l + '</b></p><textarea data-txt="' + k + '" placeholder="' + esc(ph || '') + '">' + esc(st.txt[k] || '') + '</textarea>';
@@ -89,10 +91,10 @@ input.num { font:inherit; font-size:1.3rem; width:90px; text-align:center; paddi
     let h = '<div class="card"><h1>🧭 Tus resultados</h1><p class="sm mut">Son una guía para conocerte, no una etiqueta. Tus intereses cambian con lo que vives y aprendes.</p></div>';
     h += '<div class="card"><h2>1. Tus intereses</h2>' + (sinInt ? '<p class="sm">No marcaste actividades. Regresa al paso 1.</p>' : '<div class="hol">' + hol + '</div><p class="sm mut" style="text-align:center">Tu código de intereses (de mayor a menor)</p>' +
       'RIASEC'.split('').map((k, i) => '<div class="bar"><span>' + esc(V.RIASEC[i].n) + '</span><span class="t"><i style="width:' + (r[i] / 10 * 100) + '%"></i></span><b>' + r[i] + '</b></div>').join('') +
-      t3.map((i, n) => { const x = V.RIASEC[i]; return '<div style="margin-top:10px"><b>' + (n + 1) + '. ' + esc(x.n) + ' (' + x.k + ') · ' + esc(x.v) + '</b><p class="sm">' + esc(x.d) + '</p><p class="sm"><b>En mecatrónica:</b> ' + esc(x.mec) + '</p><p class="sm">' + x.job.map(j => '<span class="pill">' + esc(j) + '</span>').join(' ') + '</p></div>'; }).join('')) + '</div>';
+      t3.map((i, n) => { const x = V.RIASEC[i]; return '<div style="margin-top:10px"><b>' + (n + 1) + '. ' + esc(x.n) + ' (' + x.k + ') · ' + esc(x.v) + '</b><p class="sm">' + esc(x.d) + '</p><p class="sm"><b>' + esc(V.T.tuGusta) + ':</b> ' + esc(x.mec) + '</p><p class="sm">' + x.job.map(j => '<span class="pill">' + esc(j) + '</span>').join(' ') + '</p></div>'; }).join('')) + '</div>';
     h += '<div class="card"><h2>2. En qué eres bueno</h2>' + (sinHab ? '<p class="sm">Te faltó contestar el paso 2.</p>' : V.HAB.map((x, i) => '<div class="bar"><span>' + esc(x.n) + '</span><span class="t"><i style="width:' + (hb[i] / 5 * 100) + '%"></i></span><b>' + (hb[i] ? hb[i].toFixed(1) : '–') + '</b></div>').join('') +
       '<p class="sm">Tus fortalezas: ' + th.map(i => '<span class="pill">' + esc(V.HAB[i].n) + '</span>').join(' ') + '</p><p class="sm"><b>En un equipo de proyecto, tu rol natural:</b> ' + esc(V.HAB[th[0]].rol) + '.</p>') + '</div>';
-    h += '<div class="card"><h2>3. Tu lado de la mecatrónica</h2>' + (sinArea ? '<p class="sm">No marcaste nada en el paso 3.</p>' : V.AREAS.map((x, i) => '<div class="bar"><span>' + x.ico + ' ' + esc(x.n) + '</span><span class="t"><i style="width:' + (ar[i] / 4 * 100) + '%"></i></span><b>' + ar[i] + '</b></div>').join('') +
+    h += '<div class="card"><h2>3. ' + esc(V.T.res) + '</h2>' + (sinArea ? '<p class="sm">No marcaste nada en el paso 3.</p>' : V.AREAS.map((x, i) => '<div class="bar"><span>' + x.ico + ' ' + esc(x.n) + '</span><span class="t"><i style="width:' + (ar[i] / 4 * 100) + '%"></i></span><b>' + ar[i] + '</b></div>').join('') +
       '<p class="sm">Lo que más te llama: ' + ta.map(i => '<span class="pill">' + V.AREAS[i].ico + ' ' + esc(V.AREAS[i].n) + '</span>').join(' ') + '</p>') + '</div>';
     const txt = k => st.txt[k] ? '<p class="sm"><b>' + { f: 'Fortalezas', o: 'Oportunidades', d: 'Debilidades', a: 'Amenazas', m1: 'En 1 año', m3: 'En 3 años', m5: 'En 5 años', sem: 'Esta semana' }[k] + ':</b> ' + esc(st.txt[k]) + '</p>' : '';
     h += '<div class="card"><h2>4. Tu proyecto de vida</h2>' + V.RUEDA.map((x, i) => '<div class="bar"><span>' + esc(x) + '</span><span class="t"><i style="width:' + ((st.rueda[i] || 5) * 10) + '%"></i></span><b>' + (st.rueda[i] || 5) + '</b></div>').join('') +

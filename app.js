@@ -2,9 +2,10 @@
 (function () {
   'use strict';
   const E = window.E, u = E.u, S = E.store, D = E.data;
-  E.VERSION = '1.6.0';
+  E.VERSION = '1.7.0';
   // Profe+ nace de Escuadra v1.50.1 (app docente de Mecatrónica). Su historial completo queda en el LEEME de Escuadra.
   E.CHANGELOG = [
+    { v: '1.7.0', f: '2026-12-07', t: 'Etapa 8 · Para cualquier carrera: el test de vida y carrera, Conócete (confianza), la frase del día, «Para mí como profe», los retos rápidos, el bingo humano, «¿Qué concepto soy?» y el tabú cambian según el grupo activo (Mecatrónica, Recursos Humanos o asignatura). Las ideas generales ya no dependen de la mecatrónica, y el portafolio y la carta de vinculación dicen la carrera del grupo.' },
     { v: '1.6.0', f: '2026-12-07', t: 'Etapa 7 · Recursos Humanos: Módulo V «Maneja nómina y compensaciones del talento humano» completo. Submódulo 1: altas, percepciones, prestaciones, deducciones (ISR, IMSS) e integración de la nómina ordinaria con cifras 2026. Submódulo 2: finiquito, liquidación y nómina extraordinaria. Con esto el paquete de RH tiene sus cinco módulos.' },
     { v: '1.5.0', f: '2026-12-07', t: 'Etapa 6 · Recursos Humanos: Módulo IV «Evalúa el desempeño del talento humano» completo. Submódulo 1: diseño del proceso, instrumentos y logística de la evaluación. Submódulo 2: aplicación de la evaluación e informe de resultados. Temas para proyectar, clases hora por hora, banco de examen, problemas que cambian de datos, ideas, casos y proyectos.' },
     { v: '1.4.0', f: '2026-12-07', t: 'Etapa 5 · Recursos Humanos: Módulo III «Implementa plan de desarrollo del talento humano» completo. Submódulo 1: detección de necesidades, plan, organización y evaluación de la capacitación. Submódulo 2: salud, bienestar y prevención de riesgos en el trabajo. Temas para proyectar, clases hora por hora, banco de examen, problemas que cambian de datos, ideas, casos y proyectos.' },
@@ -45,6 +46,7 @@
   let raf = 0, lastRoute = '';
   E.render = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(doRender); };
   function doRender() {
+    if (E.car) E.car.sync();
     const r = parseHash(); const fn = (E.bienv && E.bienv.toca(r.name)) ? E.views.bienvenida : (E.views[r.name] || E.views.inicio); const routeKey = location.hash;
     const view = document.getElementById('view'); if (!view) return;
     if (E.rap) E.rap.antes(routeKey !== lastRoute);
