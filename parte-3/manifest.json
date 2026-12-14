@@ -1,0 +1,84 @@
+{
+  "name": "Profe+ · Control docente",
+  "short_name": "Profe+",
+  "description": "Pase de lista, calificaciones, actas, tutoría e impresión para docentes de bachillerato.",
+  "start_url": "./#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060c18",
+  "theme_color": "#2f6a80",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pasar lista",
+      "short_name": "Lista",
+      "description": "Pase de lista de hoy",
+      "url": "./#/lista",
+      "icons": [
+        {
+          "src": "sc-lista.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Modo clase",
+      "short_name": "Clase",
+      "description": "Nombres grandes: participación y asistencia",
+      "url": "./#/aula",
+      "icons": [
+        {
+          "src": "sc-clase.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Cierre del día",
+      "short_name": "Cierre",
+      "description": "Tarea, participación y destacados de hoy",
+      "url": "./#/cierre",
+      "icons": [
+        {
+          "src": "sc-cierre.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Alerta temprana",
+      "short_name": "Alerta",
+      "description": "Quién necesita ayuda esta semana",
+      "url": "./#/alerta",
+      "icons": [
+        {
+          "src": "sc-alerta.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
