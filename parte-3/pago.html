@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profe+ · Pago</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f4f6fb;color:#1d2433}main{max-width:26rem;padding:2rem;text-align:center;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001}a{color:#2b59c3;font-weight:600}</style>
+</head><body><main><h1 id="t">Regresando a Profe+…</h1><p id="m">Un momento.</p><p><a href="./#/ajustes">Ir a Mi cuenta</a></p></main>
+<script>
+/* Profe+ · regreso desde Mercado Pago (back_urls de la función mp-pago). Solo informa; la licencia la extiende mp-webhook. */
+(function () {
+  var q = new URLSearchParams(location.search), r = q.get('r') || q.get('collection_status') || q.get('status') || '';
+  r = /ok|approved/.test(r) ? 'ok' : /pend|in_process/.test(r) ? 'pendiente' : 'error';
+  try { localStorage.setItem('profeplus-mp-regreso', JSON.stringify({ r: r, pago: q.get('payment_id') || '', at: new Date().toISOString() })); } catch (e) { }
+  var T = { ok: ['¡Pago recibido!', 'Tu suscripción se extiende en unos segundos.'], pendiente: ['Pago pendiente', 'Cuando se acredite (por ejemplo, en OXXO), tu cuenta se extiende sola.'], error: ['El pago no se completó', 'No se te cobró. Puedes intentarlo otra vez desde Mi cuenta.'] }[r];
+  document.getElementById('t').textContent = T[0]; document.getElementById('m').textContent = T[1];
+  setTimeout(function () { location.replace('./#/ajustes'); }, 2500);
+})();
+</script></body></html>
