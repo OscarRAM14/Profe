@@ -13,6 +13,21 @@
   // Solo se ponen horas y créditos que vienen en la estructura oficial; el resto lo confirma cada plantel.
   P.LISTA = [
     {
+      k: 'bt2', t: '2° semestre · Bachillerato tecnológico (Modelo 2025)', d: 'Asignaturas del 2° semestre del Modelo Educativo 2025 del MCCEMS, con temas para proyectar, examen y planeación en «Mi materia».',
+      fuente: 'SEP/SEMS · Modelo Educativo 2025 del MCCEMS: programas de Lengua y Comunicación, Pensamiento Matemático, Ciencias Naturales, Ciencias Sociales, Cultura Digital e Inglés (COSFAC, 2025); malla del 2° semestre del CBTA 96 (DGETAyCM)',
+      semestre: '2',
+      materias: [
+        { id: 'bt2-lc2', n: 'Lengua y comunicación II. Libertad para imaginar, poder para comunicar', corto: 'Lengua y comunicación II', tipo: 'asignatura', comp: 'Fundamental', horas: 3, cr: 6 },
+        { id: 'bt2-pm2', n: 'Pensamiento matemático II. Introducción al álgebra', corto: 'Pensamiento matemático II', tipo: 'asignatura', comp: 'Fundamental', horas: 4, cr: 8 },
+        { id: 'bt2-cn2', n: 'Ciencias naturales, experimentales y tecnología II. El poder de la energía', corto: 'CNEyT II · La energía', tipo: 'asignatura', comp: 'Fundamental', horas: 4, cr: 8 },
+        { id: 'bt2-cs2', n: 'Ciencias sociales II. Organización, relaciones sociales y económicas', corto: 'Ciencias sociales II', tipo: 'asignatura', comp: 'Fundamental', horas: 2, cr: 4 },
+        { id: 'bt2-cd2', n: 'Cultura digital II. Aprendizaje individual y colaborativo', corto: 'Cultura digital II', tipo: 'asignatura', comp: 'Fundamental', horas: 2, cr: 4 },
+        { id: 'bt2-ing2', n: 'Inglés II (A1+). These are a few of my favorite things', corto: 'Inglés II', tipo: 'asignatura', comp: 'Fundamental', horas: 3, cr: 6 },
+        { id: 'bt2-mod1', n: 'Módulo profesional I de la carrera técnica', corto: 'Módulo profesional I', tipo: 'modulo', comp: 'Laboral', horas: 17, cr: 34, editable: true }
+      ],
+      rutas: ['materia']
+    },
+    {
       k: 'bt4', t: '4° semestre · Bachillerato tecnológico (Modelo 2025)', d: 'Asignaturas del 4° semestre del Modelo Educativo 2025 del MCCEMS, con temas para proyectar, examen y planeación en «Mi materia».',
       fuente: 'SEP/SEMS · Modelo Educativo 2025 del MCCEMS: programas de Pensamiento Matemático, Ciencias Naturales, Conciencia Histórica e Inglés (COSFAC, 2025); malla del 4° semestre del CBTA 96 (DGETAyCM)',
       semestre: '4',

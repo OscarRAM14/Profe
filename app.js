@@ -2,9 +2,12 @@
 (function () {
   'use strict';
   const E = window.E, u = E.u, S = E.store, D = E.data;
-  E.VERSION = '1.7.0';
+  E.VERSION = '1.10.0';
   // Profe+ nace de Escuadra v1.50.1 (app docente de Mecatrónica). Su historial completo queda en el LEEME de Escuadra.
   E.CHANGELOG = [
+    { v: '1.10.0', f: '2026-12-08', t: 'Etapa 11 · «Mi materia» suma el 2° semestre (Modelo Educativo 2025): Lengua y comunicación II, Pensamiento matemático II, CNEyT II (la energía), Ciencias sociales II, Cultura digital II e Inglés II, con temas para proyectar, examen A/B y planeación. Pago en línea con Mercado Pago: el maestro elige un plan en Mi cuenta, paga con tarjeta, OXXO, SPEI o saldo y su cuenta se extiende sola; el administrador edita precios y ve los pagos en línea.' },
+    { v: '1.9.0', f: '2026-12-07', t: 'Etapa 10 · Cuentas con vigencia: suscripción mensual por maestro o por plantel, prueba de 30 días sin cuenta, avisos antes de vencer y solo lectura al vencer (también en el servidor). Ajustes → Mi cuenta muestra la vigencia y cómo pagar; el administrador tiene el panel «Cuentas y pagos» para registrar transferencias o efectivo, renovar planteles y ver lo cobrado.' },
+    { v: '1.8.0', f: '2026-12-07', t: 'Etapa 9 · «Mi materia» suma Ciencias sociales III (Modelo Educativo 2025): 3 parciales con temas para proyectar, banco de preguntas, examen A/B y planeación. Las 53 capturas de la ayuda se rehicieron con el aspecto de Profe+ y datos de ejemplo.' },
     { v: '1.7.0', f: '2026-12-07', t: 'Etapa 8 · Para cualquier carrera: el test de vida y carrera, Conócete (confianza), la frase del día, «Para mí como profe», los retos rápidos, el bingo humano, «¿Qué concepto soy?» y el tabú cambian según el grupo activo (Mecatrónica, Recursos Humanos o asignatura). Las ideas generales ya no dependen de la mecatrónica, y el portafolio y la carta de vinculación dicen la carrera del grupo.' },
     { v: '1.6.0', f: '2026-12-07', t: 'Etapa 7 · Recursos Humanos: Módulo V «Maneja nómina y compensaciones del talento humano» completo. Submódulo 1: altas, percepciones, prestaciones, deducciones (ISR, IMSS) e integración de la nómina ordinaria con cifras 2026. Submódulo 2: finiquito, liquidación y nómina extraordinaria. Con esto el paquete de RH tiene sus cinco módulos.' },
     { v: '1.5.0', f: '2026-12-07', t: 'Etapa 6 · Recursos Humanos: Módulo IV «Evalúa el desempeño del talento humano» completo. Submódulo 1: diseño del proceso, instrumentos y logística de la evaluación. Submódulo 2: aplicación de la evaluación e informe de resultados. Temas para proyectar, clases hora por hora, banco de examen, problemas que cambian de datos, ideas, casos y proyectos.' },
@@ -54,7 +57,7 @@
     try { if (fid && ae.selectionStart != null) sel = [ae.selectionStart, ae.selectionEnd]; } catch (e) { }
     const open = {}; view.querySelectorAll('details[data-sec],details[id]').forEach(d => { open[d.dataset.sec || d.id] = d.open; });
     let out; try { out = fn.apply(null, r.args); } catch (e) { console.error(e); out = { t: 'Error', h: '<section class="card"><h3>Algo falló al mostrar esta sección</h3><p class="muted small">Ya quedó anotado. Toca el botón y pégaselo a Claude para que lo arregle:</p><pre class="err">' + u.esc(e.stack || e.message) + '</pre><button type="button" class="btn primary" data-act="err-copiar">📋 Copiar reporte para Claude</button></section>' }; if (E.errores) E.errores.anota(e, 'pantalla'); }
-    view.innerHTML = out.h; document.getElementById('vt').textContent = out.t; document.title = out.t + ' · Profe+';
+    view.innerHTML = (E.lic ? E.lic.aviso(r.name) : '') + out.h; document.getElementById('vt').textContent = out.t; document.title = out.t + ' · Profe+';
     if (routeKey === lastRoute) view.querySelectorAll('details[data-sec],details[id]').forEach(d => { const k = d.dataset.sec || d.id; if (k in open) d.open = open[k]; });
     const act = ACTIVO[r.name] || r.name, enBarra = navKeys().indexOf(act) >= 0;
     renderNav();

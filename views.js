@@ -1083,6 +1083,7 @@
     let h = '';
     const guia = !(sy.client && sy.user);
     h += '<p class="muted small">Profe+ v' + E.VERSION + ' · ' + btn('Buscar actualización', 'app-update', '', 'small ghost') + '</p>';
+    if (E.lic) h += sec('cuenta', '🧾 Mi cuenta Profe+', E.lic.seccion());
     h += sec('sync', '☁️ Sincronización (Supabase)', '<p class="note ' + ({ ok: 'ok', error: 'bad', offline: 'warn', auth: 'warn', syncing: 'info', local: '' })[sy.state] + '">' + esc(sy.msg) + (S.dirtyCount() ? ' · ' + S.dirtyCount() + ' cambios por subir' : '') + '</p>' +
       (guia ? '<details class="sub" ' + (sy.state === 'local' || sy.state === 'error' ? 'open' : '') + '><summary>Cómo conectarla, paso a paso (una sola vez, unos 10 minutos)</summary><ol class="steps">' +
         '<li>En <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a> → <b>New project</b>, nombre <code>profeplus</code>. Guarda la contraseña de la base (no la vas a usar aquí).</li>' +
