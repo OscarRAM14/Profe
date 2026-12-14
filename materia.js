@@ -81,9 +81,9 @@
   /* ---------- vista ---------- */
   V.materia = () => {
     const L = M.lista();
-    if (!L.length) return { t: 'Mi materia', h: card('<h3>' + icon('book') + ' Mi materia</h3><p>Para ver temas, exámenes y planeaciones de 4° semestre, enciende el paquete «4° semestre» en Ajustes → Paquetes de materias.</p>' + H.link('Ir a Ajustes', 'ajustes', 'primary')) };
+    if (!L.length) return { t: 'Mi materia', h: card('<h3>' + icon('book') + ' Mi materia</h3><p>Para ver temas, exámenes y planeaciones, enciende el paquete «2° semestre» o «4° semestre» en Ajustes → Paquetes de materias.</p>' + H.link('Ir a Ajustes', 'ajustes', 'primary')) };
     const m = M.actual(), pn = M.parcial(), p = M.par(m, pn), tab = E.ui.m4tab || 'temas';
-    let h = card('<div class="row between gap wrap"><div><h3 style="margin-bottom:2px">' + icon('book') + ' ' + esc(m.n) + '</h3><p class="muted small" style="margin:0">' + esc(m.sub) + ' · ' + m.horas + ' h a la semana · Modelo Educativo 2025</p></div></div>' +
+    let h = card('<div class="row between gap wrap"><div><h3 style="margin-bottom:2px">' + icon('book') + ' ' + esc(m.n) + '</h3><p class="muted small" style="margin:0">' + esc(m.sub) + ' · ' + m.horas + ' h a la semana · ' + (m.id.indexOf('bt2-') === 0 ? '2°' : '4°') + ' semestre · Modelo Educativo 2025</p></div></div>' +
       (L.length > 1 ? '<div class="filters mt">' + L.map(x => '<button type="button" class="tab ' + (x.id === m.id ? 'on' : '') + '" data-act="m4-mat" data-id="' + x.id + '">' + esc(E.paq.nombre(x)) + '</button>').join('') + '</div>' : '') +
       '<div class="filters">' + m.parciales.map(x => '<button type="button" class="tab ' + (x.n === pn ? 'on' : '') + '" data-act="m4-par" data-n="' + x.n + '">Parcial ' + x.n + '</button>').join('') + '</div>' +
       '<p class="small"><b>Parcial ' + pn + ':</b> ' + esc(p.t) + '</p>' +

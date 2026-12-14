@@ -125,6 +125,7 @@
     async espacio() { try { const s = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; return { modo: this.modo, usado: s ? s.usage : null, cuota: s ? s.quota : null, docs: Object.keys(this.docs).length }; } catch (e) { return { modo: this.modo, docs: Object.keys(this.docs).length }; } },
     get(key) { const d = this.docs[key]; return d && !d.deleted ? d.data : undefined; },
     put(key, data, opt) {
+      if (E.lic && E.lic.bloquea(key, opt)) return;   // v1.9.0: suscripción vencida → solo lectura
       this.docs[key] = { data: data, ts: u.now(), dirty: true, deleted: false };
       this.invalidar();
       this.persist(); if (E.sync) E.sync.schedule(); if (!(opt && opt.silent)) this.emit(key);
@@ -132,6 +133,7 @@
     seed(key, data) { if (!this.docs[key]) { this.docs[key] = { data: data, ts: EPOCH, dirty: false, deleted: false }; this.invalidar(); } },
     del(key) {
       if (!this.docs[key]) return;
+      if (E.lic && E.lic.bloquea(key)) return;
       this.docs[key] = { data: null, ts: u.now(), dirty: true, deleted: true };
       this.invalidar();
       this.persist(); if (E.sync) E.sync.schedule(); this.emit(key);
@@ -198,13 +200,16 @@
       if (r.error) throw r.error;
       this.user = r.data.user; await this.now();
     },
-    async logout() { if (this.client) await this.client.auth.signOut(); this.user = null; this.setState('auth', 'Sesión cerrada'); },
+    async logout() { if (this.client) await this.client.auth.signOut(); this.user = null; if (E.lic) E.lic.olvida(); this.setState('auth', 'Sesión cerrada'); },
     async now() {
       if (!this.client || !this.user || this.busy) return;
       if (!navigator.onLine) { this.setState('offline', 'Sin internet · ' + S.dirtyCount() + ' cambios por subir'); return; }
       this.busy = true; this.setState('syncing', 'Sincronizando…');
       try {
-        await this.pull(); await this.push();
+        if (E.lic) { try { await E.lic.refresh(); } catch (e) { console.warn('licencia', e); } }
+        await this.pull();
+        if (E.lic && E.lic.soloLectura()) { this.setMeta({ lastSyncAt: u.now() }); this.setState('ok', 'Solo lectura · suscripción sin vigencia (no se suben cambios)'); return; }
+        await this.push();
         this.setMeta({ lastSyncAt: u.now() });
         this.setState('ok', 'Sincronizado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }));
         if (E.respaldo) setTimeout(() => E.respaldo.trasSync(), 1500);
